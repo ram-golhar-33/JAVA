@@ -2,3 +2,6 @@ target/
 *.class
 .vscode/
 .idea/
+*.log
+.env
+.DS_Store
