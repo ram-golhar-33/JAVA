@@ -1,60 +1,94 @@
 # Student Microservice
 
-A Spring Boot 3 microservice that exposes student service status and standard operational health endpoints.
+A RESTful Student Management Microservice developed using Java 21 and Spring Boot 3.
 
-## Technology
+## Technologies Used
 
 - Java 21
-- Spring Boot 3.5
-- Spring Web
-- Spring Actuator
-- Springdoc OpenAPI
+- Spring Boot 3.5.6
 - Maven
-- Docker
-- GitHub Actions
+- Spring Boot Web
+- Spring Boot Validation
+- Spring Boot Actuator
+- SpringDoc OpenAPI / Swagger
+- JUnit 5
+- Mockito
+- Git and GitLab
 
-## Endpoints
+## Project Features
 
-| Method | Path | Description |
-|---|---|---|
-| `GET` | `/student` | Legacy plain-text service check |
-| `GET` | `/api/v1/students/status` | JSON service status |
-| `GET` | `/actuator/health` | Application health and readiness |
-| `GET` | `/actuator/health/liveness` | Kubernetes liveness probe |
-| `GET` | `/actuator/health/readiness` | Kubernetes readiness probe |
-| `GET` | `/swagger-ui` | Interactive API documentation |
+- Create student records
+- Retrieve all students
+- Retrieve a student by ID
+- Update student information
+- Delete student records
+- Validate student input
+- Monitor application health
+- Interactive API documentation using Swagger
 
-## Run locally
+## Project Structure
 
-Requirements: Java 21 and Maven 3.9+.
-
-```powershell
-mvn spring-boot:run
+```text
+student-microservice/
+├── src/
+│   ├── main/
+│   │   ├── java/com/example/student/
+│   │   │   ├── StudentApplication.java
+│   │   │   └── StudentController.java
+│   │   └── resources/
+│   └── test/
+├── pom.xml
+├── Dockerfile
+└── README.md
 ```
 
-The default port is `8081`. Override it with `PORT`:
+## Run the Application
 
-```powershell
-$env:PORT="9090"
-mvn spring-boot:run
+Requirements: Java 21 and Maven.
+
+Build:
+
+```bash
+mvn clean package
 ```
 
-## Build and test
+Run:
 
-```powershell
-mvn clean verify
+```bash
 java -jar target/student-microservice-1.3.0.jar
 ```
 
-## Docker
+Application URL:
 
-```powershell
-docker build -t student-microservice:local .
-docker run --rm -p 8081:8081 student-microservice:local
+```text
+http://localhost:8081
 ```
 
-The image uses a multi-stage build and runs as a non-root user.
+## REST API Endpoints
 
-## CI/CD
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /students | Get all students |
+| GET | /students/{id} | Get student by ID |
+| POST | /students | Create student |
+| PUT | /students/{id} | Update student |
+| DELETE | /students/{id} | Delete student |
+| GET | /api/v1/students/status | Check application status |
 
-GitHub Actions runs Maven tests for pushes and pull requests. Docker images are built for every run and published to Docker Hub only for changes merged to `main`.
+## Swagger Documentation
+
+```text
+http://localhost:8081/swagger-ui/index.html
+```
+
+## Health Check
+
+```text
+http://localhost:8081/actuator/health
+```
+
+## Developer
+
+Ramkrushna Golhar
+
+Java | Spring Boot | AWS | Cloud & DevOps
