@@ -2,7 +2,11 @@
 $ErrorActionPreference = "Stop"
 
 $pomPath = Join-Path $PSScriptRoot "pom.xml"
-$maven = "C:\Users\HP\tools\apache-maven-3.9.11\bin\mvn.cmd"
+$maven = (Get-Command mvn.cmd -ErrorAction SilentlyContinue)
+
+if (-not $maven) {
+    throw "Maven is not available on PATH. Install Maven 3.9+ or add mvn.cmd to PATH."
+}
 
 # Read current POM
 [xml]$xml = Get-Content -Raw $pomPath
@@ -25,7 +29,7 @@ $xml.project.version = $newVersion
 $xml.Save($pomPath)
 
 # Build project
-& $maven -f $pomPath clean package
+& $maven.Source -f $pomPath clean package
 
 if ($LASTEXITCODE -eq 0) {
     Write-Host "BUILD SUCCESS!"
